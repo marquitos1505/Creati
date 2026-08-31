@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creati — CreatiPhone 5 Ark | Seguí rompiendo las reglas</title>
+<meta name="description" content="Creati, telefonía móvil minimalista y sofisticada. Descubrí el nuevo CreatiPhone 5 Ark y CreatiPhone 5.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#613C15',
+        secondary: '#F4B36A',
+        lightBg: '#FCFCF7',
+        darkBg: '#08100C',
+      },
+      fontFamily: {
+        sans: ['Inter','system-ui','sans-serif'],
+        serif: ['Cormorant Garamond','Instrument Serif','serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  *{ -webkit-font-smoothing: antialiased; }
+  ::selection{ background:#F4B36A; color:#08100C; }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar{ width:6px; }
+  ::-webkit-scrollbar-thumb{ background:#613C15; border-radius:999px;}
+  .glass{ backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+  .float{ animation: float 6s ease-in-out infinite; }
+  @keyframes shimmer{0%{opacity:.3}50%{opacity:.6}100%{opacity:.3}}
+</style>
+</head>
+<body class="bg-lightBg dark:bg-darkBg text-zinc-900 dark:text-stone-100 font-sans transition-colors duration-300 antialiased overflow-x-hidden">
+
+<!-- HEADER / NAVBAR -->
+<header id="navbar" class="sticky top-0 z-50 border-b border-black/[0.06] dark:border-white/[0.08] bg-lightBg/80 dark:bg-darkBg/75 glass transition-colors">
+  <nav class="max-w-[1280px] mx-auto px-6 lg:px-8 h-[64px] flex items-center justify-between gap-6">
+    <!-- Logo -->
+    <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
+      <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center overflow-hidden">
+        <!-- LOGO IMAGE: Reemplazar src por Creati_Logo.png -->
+        <img id="logo-creati" class="logo-creati-img w-9 h-9 object-cover" src="Creati_Logo.png" alt="Creati Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <span style="display:none" class="w-full h-full bg-primary text-secondary font-serif text-[26px] leading-none flex items-center justify-center italic">C</span>
+      </div>
+      <span class="font-serif text-[22px] tracking-[0.18em] font-light dark:text-white">CREATI</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden md:flex items-center gap-8 text-[13px] tracking-[0.14em] font-medium uppercase">
+      <a href="#inicio" class="opacity-70 hover:opacity-100 hover:text-primary dark:hover:text-secondary transition">Inicio</a>
+      <a href="#ark" class="opacity-70 hover:opacity-100 hover:text-primary dark:hover:text-secondary transition">Lanzamientos</a>
+      <a href="#modelos" class="opacity-70 hover:opacity-100 hover:text-primary dark:hover:text-secondary transition">Modelos</a>
+      <a href="#filosofia" class="opacity-70 hover:opacity-100 hover:text-primary dark:hover:text-secondary transition">Nosotros</a>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-3">
+      <!-- Cart -->
+      <button aria-label="Carrito" class="relative w-9 h-9 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center hover:bg-black/[0.04] dark:hover:bg-white/[0.08] transition">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-13z"/><path d="M6 6L5 2H2"/><circle cx="9" cy="20" r="1.8"/><circle cx="18" cy="20" r="1.8"/></svg>
+        <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-secondary text-primary text-[11px] font-bold flex items-center justify-center border-2 border-lightBg dark:border-darkBg">0</span>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" aria-label="Cambiar tema" class="w-9 h-9 rounded-full bg-primary text-secondary flex items-center justify-center hover:scale-105 transition shadow-sm">
+        <!-- Sun icon (show when dark) -->
+        <svg id="icon-sun" class="hidden dark:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M6.34 18.36l-1.42 1.42M19.07 4.93l-1.42 1.42"/></svg>
+        <!-- Moon icon (show when light) -->
+        <svg id="icon-moon" class="block dark:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <!-- Mobile hamburger -->
+      <button id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu drawer -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-black/5 dark:border-white/10 bg-lightBg dark:bg-darkBg">
+    <div class="px-6 py-5 flex flex-col gap-4 text-[13px] tracking-[0.14em] uppercase font-medium">
+      <a href="#inicio" class="py-2">Inicio</a>
+      <a href="#ark" class="py-2">Lanzamientos</a>
+      <a href="#modelos" class="py-2">Modelos</a>
+      <a href="#filosofia" class="py-2">Nosotros</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="inicio"></div>
+<!-- HERO BANNER - CreatiPhone 5 Ark -->
+<section id="ark" class="relative overflow-hidden bg-lightBg dark:bg-darkBg">
+  <!-- subtle grain / radial -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute inset-0 bg-gradient-to-b from-secondary/[0.07] via-transparent to-transparent dark:from-secondary/[0.06]"></div>
+    <div class="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full bg-secondary/10 dark:bg-secondary/[0.07] blur-[90px]"></div>
+    <div class="absolute -bottom-40 -left-40 w-[700px] h-[700px] rounded-full bg-primary/5 dark:bg-primary/10 blur-[100px]"></div>
+  </div>
+
+  <div class="relative max-w-[1280px] mx-auto px-6 lg:px-8 pt-10 lg:pt-16 pb-12 lg:pb-8">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-6 items-center min-h-[78vh]">
+      <!-- Text -->
+      <div class="order-2 lg:order-1 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/15 dark:border-secondary/20 bg-secondary/10 dark:bg-secondary/10 text-[11px] tracking-[0.18em] uppercase font-medium text-primary dark:text-secondary mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary dark:bg-secondary animate-pulse"></span>
+          Nuevo — Edición Ark
+        </div>
+
+        <h1 class="font-serif font-light leading-[0.9] text-[44px] sm:text-[56px] lg:text-[68px] tracking-tight">
+          <span class="block font-light dark:text-white">CreatiPhone</span>
+          <span class="block font-medium italic text-primary dark:text-secondary">5 Ark</span>
+        </h1>
+
+        <p class="mt-5 text-[18px] lg:text-[22px] font-light leading-snug text-zinc-600 dark:text-stone-300">
+          Seguí rompiendo<br class="hidden sm:block"> las reglas del juego
+        </p>
+
+        <p class="mt-4 max-w-[420px] mx-auto lg:mx-0 text-[13.5px] leading-relaxed text-zinc-500 dark:text-stone-400">
+          Cuero técnico con textura mármol, óptica periscópica 50MP OIS y el chip Ark que desafía lo imposible. Diseñado para quienes no piden permiso.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+          <a href="#" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-primary text-white text-[14px] font-medium tracking-wide hover:bg-[#4e3011] transition shadow-[0_8px_24px_rgba(97,60,21,0.25)]">
+            Comprar
+          </a>
+          <a href="#" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white dark:bg-white/10 border border-black/10 dark:border-white/15 text-[14px] font-medium backdrop-blur hover:bg-zinc-50 dark:hover:bg-white/15 transition">
+            Conocer más
+            <svg class="ml-2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+        </div>
+
+        <div class="mt-6 flex items-center justify-center lg:justify-start gap-4 text-[11px] tracking-widest uppercase text-zinc-500 dark:text-stone-400">
+          <span>Desde $1.399</span>
+          <span class="w-px h-3 bg-black/15 dark:bg-white/15"></span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Entrega en 24h</span>
+        </div>
+
+        <!-- Specs strip -->
+        <div class="mt-8 grid grid-cols-3 gap-3 max-w-[420px] mx-auto lg:mx-0 text-center lg:text-left">
+          <div class="rounded-2xl bg-white dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.07] px-3 py-3">
+            <div class="text-[11px] tracking-widest uppercase opacity-60">Cámara</div>
+            <div class="text-[12px] font-semibold mt-1 leading-tight">50MP · OIS<br><span class="font-normal opacity-70">Periscopio</span></div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.07] px-3 py-3">
+            <div class="text-[11px] tracking-widest uppercase opacity-60">Material</div>
+            <div class="text-[12px] font-semibold mt-1 leading-tight">Mármol<br><span class="font-normal opacity-70">Técnico</span></div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.07] px-3 py-3">
+            <div class="text-[11px] tracking-widest uppercase opacity-60">Batería</div>
+            <div class="text-[12px] font-semibold mt-1 leading-tight">2 días<br><span class="font-normal opacity-70">120W</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="order-1 lg:order-2 relative flex items-center justify-center lg:justify-end">
+        <!-- glow behind phone -->
+        <div class="absolute w-[420px] h-[520px] lg:w-[520px] lg:h-[620px] bg-gradient-to-br from-secondary/30 via-primary/15 to-transparent dark:from-secondary/20 dark:via-primary/20 rounded-[40px] blur-2xl opacity-60"></div>
+        <div class="absolute w-[320px] h-[320px] bg-primary/10 dark:bg-secondary/10 rounded-full blur-[50px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+        <div class="relative float">
+          <!-- Shadow base -->
+          <div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-[220px] h-[24px] bg-black/15 dark:bg-black/40 blur-[18px] rounded-full"></div>
+          <!-- Phone image - id para reemplazo fácil -->
+          <img
+            id="hero-ark-image"
+            class="hero-ark-img relative w-[300px] sm:w-[340px] lg:w-[380px] h-auto object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.35)] select-none"
+            src="CreatiPhone5Ark_BackDesign.png"
+            alt="CreatiPhone 5 Ark - Vista trasera mármol marrón"
+            onerror="this.style.display='none'; document.getElementById('hero-ark-fallback').style.display='block'"
+          >
+          <!-- Fallback SVG representation if image missing -->
+          <div id="hero-ark-fallback" style="display:none" class="relative w-[300px] lg:w-[360px] h-[620px] rounded-[44px] bg-[#5a2e0a] p-3 shadow-2xl border border-white/10">
+            <div class="w-full h-full rounded-[36px] bg-[#6b3a12] relative overflow-hidden flex flex-col items-center pt-10">
+              <div class="w-[160px] h-[220px] rounded-[36px] bg-black/20 backdrop-blur p-3 flex flex-col items-center gap-3">
+                <div class="w-[88px] h-[88px] rounded-full bg-black border-4 border-black flex items-center justify-center relative">
+                  <div class="w-[64px] h-[64px] rounded-full bg-gradient-to-br from-violet-900 to-black border border-white/10"></div>
+                  <div class="absolute w-3 h-3 bg-white/20 rounded-full top-3 right-6 blur-[1px]"></div>
+                </div>
+                <div class="w-[90px] h-[62px] rounded-[20px] bg-black flex items-center justify-center gap-2 px-2">
+                  <div class="w-8 h-8 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center"><div class="w-4 h-4 rounded-full bg-indigo-900"></div></div>
+                  <div class="w-6 h-8 rounded bg-zinc-800"></div>
+                </div>
+              </div>
+              <div class="mt-auto mb-10 font-serif text-secondary text-4xl italic">C</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- floating badge -->
+        <div class="absolute top-6 right-6 lg:right-2 bg-white dark:bg-zinc-900 rounded-2xl shadow-lg border border-black/5 dark:border-white/10 px-4 py-3 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center text-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></div>
+          <div>
+            <div class="text-[11px] tracking-widest uppercase opacity-60">Edición</div>
+            <div class="text-[13px] font-semibold leading-none">Ark Limitada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER PROMOCIONAL - CreatiPhone 5 (Modelo Básico) -->
+<section id="modelos" class="relative py-6 lg:py-10 bg-lightBg dark:bg-darkBg">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-8">
+    <div class="relative overflow-hidden rounded-[28px] lg:rounded-[32px] bg-white dark:bg-[#0e1a15] border border-black/[0.06] dark:border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+      <!-- Background decorative -->
+      <div class="absolute inset-0">
+        <div class="absolute inset-0 bg-gradient-to-r from-secondary/[0.08] via-transparent to-primary/[0.04] dark:from-secondary/[0.06]"></div>
+        <div class="absolute -right-20 -top-20 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[60px]"></div>
+      </div>
+
+      <div class="relative grid lg:grid-cols-[1.05fr_1fr] gap-0 items-center">
+        <!-- Image side -->
+        <div class="relative bg-[#FDF6EE] dark:bg-[#1a2520] lg:rounded-l-[32px] flex items-center justify-center p-8 lg:p-10 min-h-[420px] lg:min-h-[520px] overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-secondary/15 to-transparent"></div>
+          <div class="absolute w-[360px] h-[360px] bg-primary/5 rounded-full blur-[40px]"></div>
+          <img
+            id="banner-c5-image"
+            class="banner-c5-img relative w-[280px] lg:w-[320px] h-auto object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.22)] rotate-[-2deg] hover:rotate-0 transition duration-700"
+            src="CreatiPhone5_BackDesign.png"
+            alt="CreatiPhone 5 - Cuero marrón minimalista"
+            onerror="this.style.display='none'; document.getElementById('c5-fallback').style.display='block'"
+          >
+          <div id="c5-fallback" style="display:none" class="relative w-[280px] h-[560px] rounded-[40px] bg-[#b8834a] p-2 shadow-xl">
+            <div class="w-full h-full rounded-[34px] bg-[#c28d52] border border-white/10 overflow-hidden relative flex flex-col items-center pt-8" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><filter id=%22n%22><feTurbulence baseFrequency=%220.9%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.08%22/></svg>');">
+              <div class="w-[140px] h-[52px] rounded-full bg-black/90 flex items-center justify-center gap-6 px-4">
+                <div class="w-10 h-10 rounded-full bg-zinc-900 border-2 border-[#8a5a2a] flex items-center justify-center"><div class="w-5 h-5 rounded-full bg-indigo-950"></div></div>
+                <div class="w-10 h-10 rounded-full bg-zinc-900 border-2 border-[#8a5a2a] flex items-center justify-center"><div class="w-5 h-5 rounded-full bg-indigo-950"></div></div>
+              </div>
+              <div class="w-16 h-3 rounded-full bg-white/80 mt-3"></div>
+              <div class="mt-auto mb-8 font-serif text-secondary text-3xl italic">C</div>
+            </div>
+          </div>
+
+          <!-- price badge -->
+          <div class="absolute bottom-6 left-6 bg-white dark:bg-zinc-900 rounded-2xl px-4 py-3 shadow-lg border border-black/5 flex items-center gap-3">
+            <div class="text-[11px] tracking-widest uppercase opacity-60">Desde</div>
+            <div class="text-[18px] font-semibold text-primary dark:text-secondary leading-none">$899</div>
+            <div class="text-[11px] opacity-60">12 cuotas<br>sin interés</div>
+          </div>
+        </div>
+
+        <!-- Text side -->
+        <div class="p-8 lg:p-12">
+          <div class="inline-flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase font-semibold text-primary dark:text-secondary">
+            <span class="w-6 h-px bg-primary dark:bg-secondary"></span>
+            Essential · Minimal
+          </div>
+          <h2 class="mt-3 font-serif text-[32px] lg:text-[40px] font-light leading-none dark:text-white">
+            CreatiPhone <span class="font-medium italic text-primary dark:text-secondary">5</span>
+          </h2>
+          <p class="mt-2 text-secondary font-medium text-[13px] tracking-[0.14em] uppercase">Diseño Minimalista y Eficiencia</p>
+          <p class="mt-4 text-[14.5px] leading-relaxed text-zinc-600 dark:text-stone-300 max-w-[480px]">
+            La increíble relación precio-calidad que estabas esperando. Cuero vegano texturizado, pantalla edge-to-edge y autonomía que te acompaña todo el día. Puro esencial.
+          </p>
+
+          <ul class="mt-6 space-y-2.5 text-[13px] text-zinc-700 dark:text-stone-300">
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-secondary/20 dark:bg-secondary/15 flex items-center justify-center text-primary dark:text-secondary"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span> Pantalla AMOLED 6.7″ 120Hz</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-secondary/20 flex items-center justify-center text-primary"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span> Doble cámara 50MP + gran angular</li>
+            <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-secondary/20 flex items-center justify-center text-primary"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span> Batería 5000mAh · Carga 67W</li>
+          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#" class="inline-flex items-center justify-center px-7 py-3 rounded-full bg-primary text-white text-[13px] font-medium hover:bg-[#4e3011] transition">Comprar</a>
+            <a href="#" class="inline-flex items-center justify-center px-7 py-3 rounded-full border border-black/10 dark:border-white/15 bg-transparent text-[13px] font-medium hover:bg-black/5 dark:hover:bg-white/10 transition">Conocer más →</a>
+          </div>
+
+          <div class="mt-6 flex items-center gap-2 text-[12px] text-zinc-500 dark:text-stone-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Stock disponible · Envío gratis
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN "Por qué Creati" -->
+<section id="filosofia" class="py-16 lg:py-24 border-t border-black/[0.04] dark:border-white/[0.06]">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-8">
+    <div class="text-center max-w-[680px] mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/5 dark:bg-secondary/10 border border-primary/10 dark:border-secondary/15 text-[11px] tracking-[0.16em] uppercase font-medium text-primary dark:text-secondary">
+        Filosofía Creati
+      </div>
+      <h2 class="mt-4 font-serif text-[32px] lg:text-[42px] font-light leading-tight dark:text-white">Por qué <span class="italic font-medium text-primary dark:text-secondary">Creati</span></h2>
+      <p class="mt-3 text-[14.5px] leading-relaxed text-zinc-500 dark:text-stone-400">No hacemos teléfonos. Creamos objetos que desaparecen en tu mano y amplifican lo que sos. Tres pilares, cero compromisos.</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6 lg:gap-8">
+      <!-- Diseño -->
+      <div class="group relative rounded-[24px] bg-white dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.07] p-8 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:hover:bg-white/[0.06] transition duration-300 hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-secondary/15 dark:bg-secondary/15 flex items-center justify-center text-primary group-hover:scale-110 transition">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </div>
+        <h3 class="mt-6 font-serif text-[20px] font-medium dark:text-white">Diseño</h3>
+        <p class="mt-2 text-[13.5px] leading-relaxed text-zinc-500 dark:text-stone-400">Líneas puras, materiales nobles y artesanía invisible. Cada curva responde a la mano, no al mercado.</p>
+        <div class="mt-6 text-[12px] tracking-widest uppercase font-medium text-primary dark:text-secondary flex items-center gap-1.5">Explorar <span class="group-hover:translate-x-1 transition">→</span></div>
+      </div>
+
+      <!-- Innovación -->
+      <div class="group relative rounded-[24px] bg-primary dark:bg-[#1a140e] text-white p-8 overflow-hidden hover:shadow-[0_20px_50px_rgba(97,60,21,0.25)] transition duration-300 hover:-translate-y-1">
+        <div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary/20 rounded-full blur-[30px]"></div>
+        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-secondary">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v2M15 1v2M9 21v2M15 21v2M1 9h2M1 15h2M21 9h2M21 15h2"/></svg>
+        </div>
+        <h3 class="mt-6 font-serif text-[20px] font-medium">Innovación</h3>
+        <p class="mt-2 text-[13.5px] leading-relaxed text-white/70">Chip Ark de 3nm, fotografía computacional y un sistema que aprende tu ritmo sin invadirlo.</p>
+        <div class="mt-6 text-[12px] tracking-widest uppercase font-medium text-secondary flex items-center gap-1.5">Descubrir <span class="group-hover:translate-x-1 transition">→</span></div>
+      </div>
+
+      <!-- Batería -->
+      <div class="group relative rounded-[24px] bg-white dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.07] p-8 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] transition duration-300 hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-secondary/15 flex items-center justify-center text-primary group-hover:scale-110 transition">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 9v6"/><path d="M6 11v2"/><path d="M10 11v2"/></svg>
+        </div>
+        <h3 class="mt-6 font-serif text-[20px] font-medium dark:text-white">Batería</h3>
+        <p class="mt-2 text-[13.5px] leading-relaxed text-zinc-500 dark:text-stone-400">Dos días reales de uso. Carga completa en minutos, no horas. Energía que sigue tu vida, no al revés.</p>
+        <div class="mt-6 text-[12px] tracking-widest uppercase font-medium text-primary dark:text-secondary flex items-center gap-1.5">Ver autonomía <span class="group-hover:translate-x-1 transition">→</span></div>
+      </div>
+    </div>
+
+    <!-- stats bar -->
+    <div class="mt-12 rounded-[20px] bg-secondary/10 dark:bg-secondary/10 border border-secondary/15 dark:border-secondary/10 px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center">
+      <div class="flex items-center gap-8">
+        <div><div class="font-serif text-[28px] font-light leading-none">4.9<span class="text-primary">★</span></div><div class="text-[11px] tracking-widest uppercase opacity-60 mt-1">12k reseñas</div></div>
+        <div class="w-px h-10 bg-black/10 dark:bg-white/10 hidden md:block"></div>
+        <div><div class="font-serif text-[28px] font-light leading-none">48h</div><div class="text-[11px] tracking-widest uppercase opacity-60 mt-1">Envío express</div></div>
+        <div class="w-px h-10 bg-black/10 dark:bg-white/10 hidden md:block"></div>
+        <div><div class="font-serif text-[28px] font-light leading-none">2 años</div><div class="text-[11px] tracking-widest uppercase opacity-60 mt-1">Garantía Creati</div></div>
+      </div>
+      <a href="#" class="text-[13px] font-medium underline decoration-primary/30 underline-offset-4 hover:decoration-primary transition">Conocé nuestra historia →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-[#0a0f0d] dark:bg-[#050a08] text-stone-300 border-t border-white/5">
+  <div class="max-w-[1280px] mx-auto px-6 lg:px-8 py-12">
+    <div class="grid lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center overflow-hidden">
+            <img class="footer-logo-img w-full h-full object-cover" src="Creati_Logo.png" alt="Creati" onerror="this.style.display='none'">
+            <span class="font-serif italic text-secondary text-xl -ml-8 pointer-events-none">C</span>
+          </div>
+          <span class="font-serif tracking-[0.18em] text-white">CREATI</span>
+        </div>
+        <p class="mt-4 text-[13px] leading-relaxed text-stone-400 max-w-[320px]">Diseñamos tecnología que se siente humana. Minimalista por fuera, infinita por dentro. Hecho para quienes rompen las reglas.</p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-primary transition"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="X" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-primary transition"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1H22l-6.6 7.6L23 23h-5.6l-4.4-5.8L7.9 23H4.8l7.1-8.1L4.5 1h5.8l4 5.3L18.9 1z"/></svg></a>
+          <a href="#" aria-label="YouTube" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-primary transition"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12c0 2.8-2.2 5-5 5H7c-2.8 0-5-2.2-5-5s2.2-5 5-5h10c2.8 0 5 2.2 5 5z"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="TikTok" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-secondary hover:text-primary transition"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12a4 4 0 1 0 4 4V7a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <div class="text-[11px] tracking-[0.16em] uppercase font-semibold text-white/60 mb-4">Navegación</div>
+        <ul class="space-y-2.5 text-[13px] text-stone-400">
+          <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
+          <li><a href="#ark" class="hover:text-white transition">Lanzamientos</a></li>
+          <li><a href="#modelos" class="hover:text-white transition">Modelos</a></li>
+          <li><a href="#filosofia" class="hover:text-white transition">Nosotros</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="text-[11px] tracking-[0.16em] uppercase font-semibold text-white/60 mb-4">Soporte</div>
+        <ul class="space-y-2.5 text-[13px] text-stone-400">
+          <li><a href="#" class="hover:text-white transition">Centro de ayuda</a></li>
+          <li><a href="#" class="hover:text-white transition">Garantía</a></li>
+          <li><a href="#" class="hover:text-white transition">Envíos y devoluciones</a></li>
+          <li><a href="#" class="hover:text-white transition">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <div class="text-[11px] tracking-[0.16em] uppercase font-semibold text-white/60 mb-4">Quedate cerca</div>
+        <p class="text-[13px] text-stone-400">Novedades, lanzamientos y acceso anticipado.</p>
+        <form class="mt-4 flex gap-2" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte!');">
+          <input type="email" placeholder="Tu email" required class="flex-1 h-10 rounded-full bg-white/10 border border-white/10 px-4 text-[13px] placeholder:text-stone-500 focus:outline-none focus:border-secondary/50 text-white">
+          <button type="submit" class="h-10 px-6 rounded-full bg-secondary text-primary text-[13px] font-semibold hover:bg-[#f5c48a] transition">→</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[12px] text-stone-500">
+      <div>© 2026 Creati. Todos los derechos reservados. Diseñado en Buenos Aires.</div>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-stone-300 transition">Privacidad</a>
+        <a href="#" class="hover:text-stone-300 transition">Términos</a>
+        <a href="#" class="hover:text-stone-300 transition">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Theme toggle
+(function(){
+  const html = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const saved = localStorage.getItem('creati-theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if(saved === 'dark' || (!saved && prefersDark)){
+    html.classList.add('dark');
+  }
+  btn.addEventListener('click', ()=>{
+    html.classList.toggle('dark');
+    localStorage.setItem('creati-theme', html.classList.contains('dark') ? 'dark' : 'light');
+  });
+
+  // mobile menu
+  const mBtn = document.getElementById('mobile-menu-btn');
+  const mMenu = document.getElementById('mobile-menu');
+  mBtn.addEventListener('click', ()=> mMenu.classList.toggle('hidden'));
+  mMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> mMenu.classList.add('hidden')));
+
+  // header shadow on scroll
+  const header = document.getElementById('navbar');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 10) header.classList.add('shadow-sm');
+    else header.classList.remove('shadow-sm');
+  });
+})();
+</script>
+</body>
+</html>
